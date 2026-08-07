@@ -29,7 +29,7 @@
     if (document.getElementById('hxDesktopDensityNavLoader')) return;
     const script = document.createElement('script');
     script.id = 'hxDesktopDensityNavLoader';
-    script.src = 'desktop-density-nav-fix-v2.js?v=13';
+    script.src = 'desktop-density-nav-fix-v2.js?v=14';
     document.head.appendChild(script);
   }
 
@@ -37,7 +37,7 @@
     if (document.getElementById('hxGeneratedTableFitLoader')) return;
     const script = document.createElement('script');
     script.id = 'hxGeneratedTableFitLoader';
-    script.src = 'generated-table-fit-v2.js?v=13';
+    script.src = 'generated-table-fit-v2.js?v=14';
     document.head.appendChild(script);
   }
 
@@ -45,7 +45,7 @@
     if (document.getElementById('hxDebtorInfoLayoutLoader')) return;
     const script = document.createElement('script');
     script.id = 'hxDebtorInfoLayoutLoader';
-    script.src = 'debtor-info-layout-v2.js?v=13';
+    script.src = 'debtor-info-layout-v2.js?v=14';
     document.head.appendChild(script);
   }
 
@@ -53,12 +53,6 @@
   loadGeneratedTableFit();
   loadDebtorInfoLayout();
 
-  frame.addEventListener('load', () => setTimeout(applyCalendarIconSize, 900));
-  setTimeout(() => {
-    try {
-      if (frame.contentDocument?.readyState === 'complete') applyCalendarIconSize();
-    } catch (e) {
-      console.error(e);
-    }
-  }, 2400);
+  frame.addEventListener('load', applyCalendarIconSize);
+  try { applyCalendarIconSize(); } catch (e) { console.error(e); }
 })();
