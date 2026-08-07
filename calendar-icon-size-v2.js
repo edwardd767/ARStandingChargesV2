@@ -29,7 +29,7 @@
     if (document.getElementById('hxDesktopDensityNavLoader')) return;
     const script = document.createElement('script');
     script.id = 'hxDesktopDensityNavLoader';
-    script.src = 'desktop-density-nav-fix-v2.js?v=12';
+    script.src = 'desktop-density-nav-fix-v2.js?v=13';
     document.head.appendChild(script);
   }
 
@@ -37,12 +37,21 @@
     if (document.getElementById('hxGeneratedTableFitLoader')) return;
     const script = document.createElement('script');
     script.id = 'hxGeneratedTableFitLoader';
-    script.src = 'generated-table-fit-v2.js?v=12';
+    script.src = 'generated-table-fit-v2.js?v=13';
+    document.head.appendChild(script);
+  }
+
+  function loadDebtorInfoLayout() {
+    if (document.getElementById('hxDebtorInfoLayoutLoader')) return;
+    const script = document.createElement('script');
+    script.id = 'hxDebtorInfoLayoutLoader';
+    script.src = 'debtor-info-layout-v2.js?v=13';
     document.head.appendChild(script);
   }
 
   loadDesktopDensityNavFix();
   loadGeneratedTableFit();
+  loadDebtorInfoLayout();
 
   frame.addEventListener('load', () => setTimeout(applyCalendarIconSize, 900));
   setTimeout(() => {
