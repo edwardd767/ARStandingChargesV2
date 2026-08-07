@@ -25,6 +25,16 @@
     doc.head.appendChild(style);
   }
 
+  function loadDesktopDensityNavFix() {
+    if (document.getElementById('hxDesktopDensityNavLoader')) return;
+    const script = document.createElement('script');
+    script.id = 'hxDesktopDensityNavLoader';
+    script.src = 'desktop-density-nav-fix-v2.js?v=11';
+    document.head.appendChild(script);
+  }
+
+  loadDesktopDensityNavFix();
+
   frame.addEventListener('load', () => setTimeout(applyCalendarIconSize, 900));
   setTimeout(() => {
     try {
