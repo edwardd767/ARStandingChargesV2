@@ -323,21 +323,31 @@
   function patch() {
     doc = frame.contentDocument;
     win = frame.contentWindow;
-    if (!doc || !win) return;
+    if (!doc || !win) return false;
 
     ensureStyles();
     bindNavigationClicks();
     wrapShowScreen();
     updateActiveNavigation();
     observeScreenChanges();
+    return true;
   }
 
-  frame.addEventListener('load', () => setTimeout(patch, 2500));
-  setTimeout(() => {
+  function patchImmediately() {
     try {
-      if (frame.contentDocument?.readyState === 'complete') patch();
+      if (patch()) return;
     } catch (error) {
       console.error(error);
     }
-  }, 4300);
+
+    requestAnimationFrame(() => {
+      try { patch(); } catch (error) { console.error(error); }
+    });
+  }
+
+  frame.addEventListener('load', patchImmediately, { once: false });
+
+  // If the iframe has already loaded before this enhancement script arrives,
+  // apply the compact layout immediately instead of waiting several seconds.
+  patchImmediately();
 })();
