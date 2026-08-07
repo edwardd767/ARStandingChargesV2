@@ -29,11 +29,20 @@
     if (document.getElementById('hxDesktopDensityNavLoader')) return;
     const script = document.createElement('script');
     script.id = 'hxDesktopDensityNavLoader';
-    script.src = 'desktop-density-nav-fix-v2.js?v=11';
+    script.src = 'desktop-density-nav-fix-v2.js?v=12';
+    document.head.appendChild(script);
+  }
+
+  function loadGeneratedTableFit() {
+    if (document.getElementById('hxGeneratedTableFitLoader')) return;
+    const script = document.createElement('script');
+    script.id = 'hxGeneratedTableFitLoader';
+    script.src = 'generated-table-fit-v2.js?v=12';
     document.head.appendChild(script);
   }
 
   loadDesktopDensityNavFix();
+  loadGeneratedTableFit();
 
   frame.addEventListener('load', () => setTimeout(applyCalendarIconSize, 900));
   setTimeout(() => {
